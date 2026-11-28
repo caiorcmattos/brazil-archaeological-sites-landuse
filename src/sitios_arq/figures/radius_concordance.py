@@ -14,6 +14,9 @@ discordant radius, over a ±1 % background band. No tolerance in the classificat
 Text without "Δ" or "pp": "change" and "%" (no n/4 labels either). Outline and X of the
 discordance glyph and the rule under Brazil in `style.THIN_RULE_WIDTH` (exception to the
 2 pt rule); the groups of panel B are separated by space, without a rule.
+
+Since v1.0.1: larger glyphs (2.0 → 2.4 mm) and panel B markers (5.5 → 6.5 pt), with the name
+column and gaps reduced to fit 180 mm; radii with a thousands separator ("1,000 m").
 """
 
 from __future__ import annotations
@@ -40,19 +43,19 @@ CATEGORIES = ["Natural", "Anthropic", "Water"]
 
 # Layout in mm (y downwards); panel A on an axis with 1 unit = 1 mm
 MARGIN = 1.0
-LABEL_W = 27.0          # column of unit names
-GROUP_GAP = 4.0         # between class groups
-REF_FRAC = 0.30         # fraction of the group taken by the reference column
-GLYPH = 2.0             # glyph side
-GLYPH_GAP = 0.55
-X_INSET = 0.38          # inset of the X inside the square
+LABEL_W = 23.0          # column of unit names
+GROUP_GAP = 3.5         # between class groups
+REF_FRAC = 0.26         # fraction of the group taken by the reference column
+GLYPH = 2.4             # glyph side
+GLYPH_GAP = 0.30
+X_INSET = 0.42          # inset of the X inside the square
 BAR_TOP, BAR_H = 1.0, 1.0
 CLASS_Y = 2.8           # top of the class name
 HEAD_Y = 12.8           # baseline of the radius headers
 FIRST_ROW = 16.5        # centre of the Brazil row
 SEP_BELOW = 3.6         # rule below the centre of the Brazil row
-BIOME_FIRST = 7.4       # from the Brazil centre to the first biome
-ROW_PITCH = 5.4
+BIOME_FIRST = 7.8       # from the Brazil centre to the first biome
+ROW_PITCH = 5.8
 LEGEND_DY = 6.0         # from the last centre to the first legend line
 LEGEND_PITCH = 4.6
 LEGEND_SEP = "  ·  "
@@ -66,7 +69,7 @@ B_BOTTOM = 13.0         # x-axis label
 B_LEFT, B_RIGHT = 76.0, 176.0
 BAND = 1.0              # half-width of the background band (%)
 B_XPAD = 1.15           # x-axis limit / largest |change|
-MARKER = 5.5            # pt
+MARKER = 6.5            # pt
 
 
 def inputs() -> list[Path]:
@@ -183,7 +186,7 @@ def draw_matrix(ax, conc: pd.DataFrame, units: list[str], labels: pd.Series,
                 fontsize=S.FONT_SIZE_SMALL, color=S.GREY_DARK, linespacing=1.0)
         cxs = [x0[g] + ref_w + (i + 0.5) * sub_w for i in range(len(radii))]
         for cx, r in zip(cxs, radii):
-            ax.text(cx, HEAD_Y, f"{r} m", ha="center", va="bottom", fontsize=S.FONT_SIZE_SMALL)
+            ax.text(cx, HEAD_Y, f"{r:,} m", ha="center", va="bottom", fontsize=S.FONT_SIZE_SMALL)
 
         for u, y in zip(units, rows):
             for dx, p in zip(offs, periods):
@@ -243,7 +246,7 @@ def draw_discordances(fig, d: pd.DataFrame, top: float, width: float, height: fl
                 markersize=MARKER, linestyle="none", zorder=3)
         ax.plot(r.delta_pp, yi, marker="s", color=S.INK, markersize=MARKER * 0.85, linestyle="none",
                 zorder=3)
-    ax.set_yticks(y, [f"{r.radius_m} m, {r.period}" for r in d.itertuples()])
+    ax.set_yticks(y, [f"{r.radius_m:,} m, {r.period}" for r in d.itertuples()])
     ax.set_ylim(y[-1] + 0.5, -0.5)
     ax.set_xlim(-lim, lim)
     ax.tick_params(axis="y", length=0, labelsize=S.FONT_SIZE_SMALL)

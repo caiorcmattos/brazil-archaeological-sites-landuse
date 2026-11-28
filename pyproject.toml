@@ -1,6 +1,6 @@
 [project]
 name = "sitios-arq"
-version = "1.0.0"
+version = "1.0.1"
 description = "Cultural Heritage at Risk: Quantifying the threats of land use change to Brazil's Archaeological Sites"
 readme = "README.md"
 license = { file = "LICENSE" }
